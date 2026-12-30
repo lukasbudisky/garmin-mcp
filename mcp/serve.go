@@ -19,8 +19,8 @@ func server(name string, version string) *gomcp.Server {
 	return gomcp.NewServer(&mcp, nil)
 }
 
-func HttpServe(token *string, name string, version string, address string, toolCapabilities bool) error {
-	garminClient = garmin.NewGarminClient(token)
+func HttpServe(apiKey *string, name string, version string, address string, toolCapabilities bool) error {
+	garminClient = garmin.AuthWithTokenRefresh(refreshTokenHours, apiKey, context.Background())
 
 	server := server(name, version)
 
@@ -35,8 +35,8 @@ func HttpServe(token *string, name string, version string, address string, toolC
 	return nil
 }
 
-func StdioServe(token *string, name string, version string, toolCapabilities bool) error {
-	garminClient = garmin.NewGarminClient(token)
+func StdioServe(apiKey *string, name string, version string, toolCapabilities bool) error {
+	garminClient = garmin.AuthWithTokenRefresh(refreshTokenHours, apiKey, context.Background())
 
 	server := server(name, version)
 
