@@ -9,6 +9,8 @@ github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2
 github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
 github.com/lukasbudisky/garmin-api v0.0.0-20261230172404-b64f7b1c50d1 h1:oPzPguqkkRqM+sKfjTRGWzmeuy00yb/4dSis0fj/BA4=
 github.com/lukasbudisky/garmin-api v0.0.0-20261230172404-b64f7b1c50d1/go.mod h1:hrERh9zTJItp72CULTf+BMPcF5AC2kLpoG/9B9sp+gM=
+github.com/lukasbudisky/garmin-api v0.0.0-20261230205856-ec1bb7aead16 h1:93vKixOmwtSEKYBxaSZVoJIhAZhv9fB0MxoQB1n6YCo=
+github.com/lukasbudisky/garmin-api v0.0.0-20261230205856-ec1bb7aead16/go.mod h1:hrERh9zTJItp72CULTf+BMPcF5AC2kLpoG/9B9sp+gM=
 github.com/modelcontextprotocol/go-sdk v1.9.1 h1:rNIV7/c0NLIZpknHmxmdQsl8APoJOUpH/L+vf0NChvI=
 github.com/modelcontextprotocol/go-sdk v1.9.1/go.mod h1:dL7u98E/zjJTGzEq+j30jQ8K2k1mb6LeAH4inEcSGts=
 github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
