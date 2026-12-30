@@ -39,6 +39,14 @@ type ActivityFilterByIdOutput struct {
 	Activity string
 }
 
+type ActivityWorkoutInput struct {
+	Id string
+}
+
+type ActivityWorkoutOutput struct {
+	Workout string
+}
+
 func activitiesHandler(ctx context.Context, req *gomcp.CallToolRequest, input ActivityInput) (
 	*gomcp.CallToolResult, *ActivityOutput, error) {
 
@@ -95,4 +103,17 @@ func activityFilterByIdHandler(ctx context.Context, req *gomcp.CallToolRequest, 
 	}
 
 	return nil, &ActivityFilterByIdOutput{Activity: string(*activity)}, nil
+}
+
+func activityWorkoutHandler(ctx context.Context, req *gomcp.CallToolRequest, input ActivityWorkoutInput) (
+	*gomcp.CallToolResult,
+	*ActivityWorkoutOutput,
+	error,
+) {
+	activity, err := garminClient.Activity.Workout(input.Id)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	return nil, &ActivityWorkoutOutput{Workout: string(*activity)}, nil
 }

@@ -52,7 +52,6 @@ func init() {
 	apiKey = os.Getenv("API_KEY")
 	if apiKey == "" {
 		rootCmd.PersistentFlags().StringVarP(&apiKey, "key", "k", "", "personal Garmin API key")
-		log.Println(apiKey)
 	}
 	flag.Parse()
 
