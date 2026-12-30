@@ -31,6 +31,14 @@ type AllActivityDateFilterInput struct {
 	End   string `json:"endDate,omitempty" jsonschema:"define end date where filter stop, format: YYYY-MM-DD"`
 }
 
+type ActivityFilterByIdInput struct {
+	Id string
+}
+
+type ActivityFilterByIdOutput struct {
+	Activity string
+}
+
 func activitiesHandler(ctx context.Context, req *gomcp.CallToolRequest, input ActivityInput) (
 	*gomcp.CallToolResult, *ActivityOutput, error) {
 
@@ -74,4 +82,17 @@ func activitiesDateFilterHandler(ctx context.Context, req *gomcp.CallToolRequest
 	}
 
 	return nil, &ActivityOutput{Activity: activities}, nil
+}
+
+func activityFilterByIdHandler(ctx context.Context, req *gomcp.CallToolRequest, input ActivityFilterByIdInput) (
+	*gomcp.CallToolResult,
+	*ActivityFilterByIdOutput,
+	error,
+) {
+	activity, err := garminClient.Activity.IdFilter(input.Id)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	return nil, &ActivityFilterByIdOutput{Activity: string(*activity)}, nil
 }

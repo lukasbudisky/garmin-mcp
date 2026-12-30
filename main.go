@@ -1,11 +1,11 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"log"
 	"os"
 
-	garmin "github.com/lukasbudisky/garmin-api"
 	"github.com/lukasbudisky/garmin-mcp/mcp"
 	"github.com/spf13/cobra"
 )
@@ -52,7 +52,9 @@ func init() {
 	apiKey = os.Getenv("API_KEY")
 	if apiKey == "" {
 		rootCmd.PersistentFlags().StringVarP(&apiKey, "key", "k", "", "personal Garmin API key")
+		log.Println(apiKey)
 	}
+	flag.Parse()
 
 	if apiKey == "" {
 		log.Fatalln("Garmin API key is not defined")
@@ -65,22 +67,14 @@ func init() {
 }
 
 func stdioServe(cmd *cobra.Command, args []string) {
-	token, err := garmin.GetAccessToken(apiKey)
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	err = mcp.StdioServe(token, name, version, false)
+	err := mcp.StdioServe(&apiKey, name, version, false)
 	if err != nil {
 		log.Panic(err)
 	}
 }
 
 func httpServe(cmd *cobra.Command, args []string) {
-	token, err := garmin.GetAccessToken(apiKey)
-	if err != nil {
-		log.Fatal(err)
-	}
+	var err error
 
 	httpAddress := fmt.Sprintf("%s:%d", address, port)
 
@@ -89,7 +83,7 @@ func httpServe(cmd *cobra.Command, args []string) {
 	errCh := make(chan error, 1)
 
 	go func() {
-		errCh <- mcp.HttpServe(token, name, version, httpAddress, false)
+		errCh <- mcp.HttpServe(&apiKey, name, version, httpAddress, false)
 		if err != nil {
 			log.Panic(err)
 		}

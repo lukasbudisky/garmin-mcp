@@ -1,6 +1,10 @@
 package mcp
 
+import "time"
+
 const (
+	refreshTokenHours = time.Duration(10 * time.Hour) // TODO: move to parameters
+
 	// --------
 	// MCP Tool
 	// --------
@@ -13,6 +17,9 @@ const (
 
 	// Get activities and filter by date
 	tool_activities_date_filter = "activities_date_filter"
+
+	// Get activity by ID
+	tool_activity_filter_by_id = "activity_filter_by_id"
 
 	// Get daily sleep statistics
 	tool_daily_sleep = "get_daily_sleep"

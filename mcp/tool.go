@@ -59,6 +59,18 @@ func toolDefinition(server *gomcp.Server) {
 	gomcp.AddTool(server, &activitiesDateFilter, activitiesDateFilterHandler)
 	log.Printf("add tool: %s", tool_activities_date_filter)
 
+	activityFilterById := gomcp.Tool{
+		Name: tool_activity_filter_by_id,
+		Description: `filter activities by ID
+	
+		USAGE:
+		Use this function when you needs to get specific detail of user activity. 
+		Input parameter is ID representing by string.
+		`,
+	}
+	gomcp.AddTool(server, &activityFilterById, activityFilterByIdHandler)
+	log.Printf("add tool: %s", tool_activity_filter_by_id)
+
 	dailySleepTool := gomcp.Tool{
 		Name: tool_daily_sleep,
 		Description: `Retrieves daily sleep data for a calendar date
