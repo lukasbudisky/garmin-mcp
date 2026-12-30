@@ -71,6 +71,17 @@ func toolDefinition(server *gomcp.Server) {
 	gomcp.AddTool(server, &activityFilterById, activityFilterByIdHandler)
 	log.Printf("add tool: %s", tool_activity_filter_by_id)
 
+	activityWorkout := gomcp.Tool{
+		Name: tool_activity_workout,
+		Description: `get activity workouts
+	
+		USAGE:
+		Use this function when you need to get activity workouts
+		`,
+	}
+	gomcp.AddTool(server, &activityWorkout, activityWorkoutHandler)
+	log.Printf("add tool: %s", tool_activity_workout)
+
 	dailySleepTool := gomcp.Tool{
 		Name: tool_daily_sleep,
 		Description: `Retrieves daily sleep data for a calendar date
@@ -121,4 +132,22 @@ func toolDefinition(server *gomcp.Server) {
 	}
 	gomcp.AddTool(server, &dailyUserSummaryTool, dailyUserSummaryHandler)
 	log.Printf("add tool: %s", tool_daily_user_summary)
+
+	dailyHeartRateTool := gomcp.Tool{
+		Name: tool_daily_heart_rate,
+		Description: `Get user daily heart rate data for a specific date
+
+		USAGE:
+		Use this tool when you need to get heart rate in more detailed window interval
+		otherwise use other tools
+
+		WHEN NOT TO USE:
+		This call is not suitable for specific date range
+
+		IMPORTANT:
+		For start and end dates use this date format YYYY-MM-DD
+		`,
+	}
+	gomcp.AddTool(server, &dailyHeartRateTool, dailyHeartRateHandler)
+	log.Printf("add tool: %s", tool_daily_heart_rate)
 }
