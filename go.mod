@@ -3,7 +3,7 @@ module github.com/lukasbudisky/garmin-mcp
 go 1.26.4
 
 require (
-	github.com/lukasbudisky/garmin-api v0.0.0-20261230222935-be4afcec40ca
+	github.com/lukasbudisky/garmin-api v0.0.0-20261231224500-5daa9a2a1836
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/spf13/cobra v1.10.2
 )
