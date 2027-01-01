@@ -133,6 +133,23 @@ func toolDefinition(server *gomcp.Server) {
 	gomcp.AddTool(server, &dailyUserSummaryTool, dailyUserSummaryHandler)
 	log.Printf("add tool: %s", tool_daily_user_summary)
 
+	hydrationTool := gomcp.Tool{
+		Name: tool_hydration,
+		Description: `Get user hydration data for specific date range
+
+		USAGE:
+		Daily hydration data for date range, up to max 31 days
+
+		IMPORTANT:
+		For start and end dates use this date format YYYY-MM-DD. Do not put big date range
+		as it can cause error that response will be cut in small context window. Better approach
+		is pull small days range multiple times. Max days you can get in one request is 31 days
+		otherwise you will get empty response
+		`,
+	}
+	gomcp.AddTool(server, &hydrationTool, hydrationHandler)
+	log.Printf("add tool: %s", tool_hydration)
+
 	dailyHeartRateTool := gomcp.Tool{
 		Name: tool_daily_heart_rate,
 		Description: `Get user daily heart rate data for a specific date
@@ -150,4 +167,18 @@ func toolDefinition(server *gomcp.Server) {
 	}
 	gomcp.AddTool(server, &dailyHeartRateTool, dailyHeartRateHandler)
 	log.Printf("add tool: %s", tool_daily_heart_rate)
+
+	fitnessAgeTool := gomcp.Tool{
+		Name: tool_fitness_age,
+		Description: `Get user fitness age
+
+		USAGE:
+		Latest fitness age information as of the target calendar date.
+
+		IMPORTANT:
+		For start and end dates use this date format YYYY-MM-DD
+		`,
+	}
+	gomcp.AddTool(server, &fitnessAgeTool, fitnessAgeHandler)
+	log.Printf("add tool: %s", tool_fitness_age)
 }

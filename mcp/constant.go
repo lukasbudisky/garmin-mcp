@@ -33,6 +33,12 @@ const (
 	// Get daily user summery statistics
 	tool_daily_user_summary = "get_daily_user_summary"
 
+	// Get hydration
+	tool_hydration = "get_hydration"
+
 	// Get daily user heart rate
 	tool_daily_heart_rate = "get_daily_user_heart_rate"
+
+	// User fitness age
+	tool_fitness_age = "get_fitness_age"
 )
